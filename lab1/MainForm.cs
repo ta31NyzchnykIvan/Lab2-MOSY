@@ -18,17 +18,22 @@ namespace lab1
 
         bool autoMode = false;
         double manualOutput = 0.0;
+        double manualStep = 0.1;
 
         public MainForm()
         {
             InitializeComponent();
             tankModel = new Tank(dt, 1.0, 1.0, 1.0, 1.0, 1.0);
             lblXin1.Text = $"Xin1: {Xin1}";
+            lblXin2.Text = $"Xin2: {Xin2:F2}";
+            lblXin3.Text = $"Xin3: {Xin3:F2}";
             lblXout.Text = $"Xout: {Xout}";
             lblSetpoint.Text = $"SP: {SetPoint}";
 
             pid = new PidBlock(dt, 2.0, 0.5, 0.1, 0, 100);
-            pid.Reset(tankModel.Y, Xin2);
+            pid.Reset(tankModel.Y, Xin2 + Xin3);
+
+            UpdateStepButtonsUI();
         }
 
         private void btnStart_Click(object sender, EventArgs e)
@@ -51,24 +56,56 @@ namespace lab1
             speed = 10.0;
         }
 
-        private void btnXin2Plus_Click(object sender, EventArgs e) 
-        { 
-            Xin2++; lblXin2.Text = $"Xin2: {Xin2}"; 
+        private void btnXin2Plus_Click(object sender, EventArgs e)
+        {
+            Xin2 += manualStep;
+            lblXin2.Text = $"Xin2: {Xin2:F2}";
         }
 
-        private void btnXin2Minus_Click(object sender, EventArgs e) 
-        { 
-            Xin2--; lblXin2.Text = $"Xin2: {Xin2}"; 
+        private void btnXin2Minus_Click(object sender, EventArgs e)
+        {
+            Xin2 = Math.Max(0.0, Xin2 - manualStep);
+            lblXin2.Text = $"Xin2: {Xin2:F2}";
         }
 
-        private void btnXin3Plus_Click(object sender, EventArgs e) 
-        { 
-            Xin3++; lblXin3.Text = $"Xin3: {Xin3}"; 
+        private void btnXin3Plus_Click(object sender, EventArgs e)
+        {
+            Xin3 += manualStep;
+            lblXin3.Text = $"Xin3: {Xin3:F2}";
         }
 
-        private void btnXin3Minus_Click(object sender, EventArgs e) 
-        { 
-            Xin3--; lblXin3.Text = $"Xin3: {Xin3}"; 
+        private void btnXin3Minus_Click(object sender, EventArgs e)
+        {
+            Xin3 = Math.Max(0.0, Xin3 - manualStep);
+            lblXin3.Text = $"Xin3: {Xin3:F2}";
+        }
+
+        private void btnStepSmall_Click(object sender, EventArgs e)
+        {
+            manualStep = 0.01;
+            UpdateStepButtonsUI();
+        }
+
+        private void btnStepMedium_Click(object sender, EventArgs e)
+        {
+            manualStep = 0.2;
+            UpdateStepButtonsUI();
+        }
+
+        private void btnStepLarge_Click(object sender, EventArgs e)
+        {
+            manualStep = 1.0;
+            UpdateStepButtonsUI();
+        }
+
+        private void UpdateStepButtonsUI()
+        {
+            if (btnStepSmall != null && btnStepMedium != null && btnStepLarge != null)
+            {
+                btnStepSmall.BackColor = (Math.Abs(manualStep - 0.01) < 1e-9) ? Color.LightGreen : SystemColors.Control;
+                btnStepMedium.BackColor = (Math.Abs(manualStep - 0.2) < 1e-9) ? Color.LightGreen : SystemColors.Control;
+                btnStepLarge.BackColor = (Math.Abs(manualStep - 1.0) < 1e-9) ? Color.LightGreen : SystemColors.Control;
+            }
         }
 
         private void btnSPPlus_Click(object sender, EventArgs e)
@@ -84,12 +121,15 @@ namespace lab1
         private void btnAuto_Click(object sender, EventArgs e)
         {
             autoMode = true;
-            pid.EnableAuto(SetPoint, Xin2, tankModel.Y);
+            pid.EnableAuto(SetPoint, Xin2 + Xin3, tankModel.Y);
         }
 
         private void btnManual_Click(object sender, EventArgs e)
         {
             autoMode = false;
+            manualOutput = Xin2 + Xin3;
+            lblXin2.Text = $"Xin2: {Xin2:F2}";
+            lblXin3.Text = $"Xin3: {Xin3:F2}";
         }
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -104,8 +144,38 @@ namespace lab1
                 if (autoMode)
                 {
                     double pidOut = pid.Update(SetPoint, tankModel.Y);
-                    Xin2 = pidOut;
+
+                    double totalPrev = Xin2 + Xin3;
+                    if (totalPrev <= 1e-9)
+                    {
+                        Xin2 = pidOut;
+                        Xin3 = 0.0;
+                    }
+                    else
+                    {
+                        double ratio2 = Xin2 / totalPrev;
+                        double ratio3 = Xin3 / totalPrev;
+                        Xin2 = pidOut * ratio2;
+                        Xin3 = pidOut * ratio3;
+                    }
+
+                    if (Xin2 < 0)
+                    {
+                        double deficit = -Xin2;
+                        Xin2 = 0;
+                        Xin3 -= deficit;
+                    }
+                    if (Xin3 < 0)
+                    {
+                        double deficit = -Xin3;
+                        Xin3 = 0;
+                        Xin2 -= deficit;
+                    }
+                    if (Xin2 < 0) Xin2 = 0;
+                    if (Xin3 < 0) Xin3 = 0;
+
                     lblXin2.Text = $"Xin2: {Xin2:F2}";
+                    lblXin3.Text = $"Xin3: {Xin3:F2}";
                 }
 
                 tankModel.Xout = Xout;

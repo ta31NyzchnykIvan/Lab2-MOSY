@@ -29,6 +29,9 @@ namespace lab1
         private Button btnSPMinus;
         private Button btnAuto;
         private Button btnManual;
+        private Button btnStepSmall;
+        private Button btnStepMedium;
+        private Button btnStepLarge;
 
         private void InitializeComponent()
         {
@@ -137,6 +140,9 @@ namespace lab1
             this.lblSetpoint = new System.Windows.Forms.Label();
             this.btnAuto = new System.Windows.Forms.Button();
             this.btnManual = new System.Windows.Forms.Button();
+            this.btnStepSmall = new System.Windows.Forms.Button();
+            this.btnStepMedium = new System.Windows.Forms.Button();
+            this.btnStepLarge = new System.Windows.Forms.Button();
 
             this.btnSPPlus.Location = new Point(20, 180);
             this.btnSPPlus.Text = "SP +";
@@ -149,6 +155,22 @@ namespace lab1
             this.lblSetpoint.Location = new Point(200, 180);
             this.lblSetpoint.Size = new Size(100, 23);
             this.lblSetpoint.Text = "SP: 15";
+
+            // Step selection buttons for manual adjustments
+            this.btnStepSmall.Location = new Point(320, 120);
+            this.btnStepSmall.Size = new Size(60, 23);
+            this.btnStepSmall.Text = "0.01";
+            this.btnStepSmall.Click += new EventHandler(this.btnStepSmall_Click);
+
+            this.btnStepMedium.Location = new Point(390, 120);
+            this.btnStepMedium.Size = new Size(60, 23);
+            this.btnStepMedium.Text = "0.20";
+            this.btnStepMedium.Click += new EventHandler(this.btnStepMedium_Click);
+
+            this.btnStepLarge.Location = new Point(460, 120);
+            this.btnStepLarge.Size = new Size(60, 23);
+            this.btnStepLarge.Text = "1";
+            this.btnStepLarge.Click += new EventHandler(this.btnStepLarge_Click);
 
             // Mode buttons
             this.btnAuto.Location = new Point(320, 60);
@@ -243,6 +265,9 @@ namespace lab1
             this.Controls.Add(this.lblSetpoint);
             this.Controls.Add(this.btnAuto);
             this.Controls.Add(this.btnManual);
+            this.Controls.Add(this.btnStepSmall);
+            this.Controls.Add(this.btnStepMedium);
+            this.Controls.Add(this.btnStepLarge);
             this.Controls.Add(this.lblZ1);
             this.Controls.Add(this.chart1);
             this.Controls.Add(this.pictureBox1);
