@@ -37,7 +37,11 @@ namespace lab1
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.btnStart = new System.Windows.Forms.Button();
             this.btnStop = new System.Windows.Forms.Button();
@@ -47,7 +51,6 @@ namespace lab1
             this.btnXin2Minus = new System.Windows.Forms.Button();
             this.btnXin3Plus = new System.Windows.Forms.Button();
             this.btnXin3Minus = new System.Windows.Forms.Button();
-
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.lblZ1 = new System.Windows.Forms.Label();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -56,6 +59,14 @@ namespace lab1
             this.lblXin2 = new System.Windows.Forms.Label();
             this.lblXin3 = new System.Windows.Forms.Label();
             this.lblXout = new System.Windows.Forms.Label();
+            this.btnSPPlus = new System.Windows.Forms.Button();
+            this.btnSPMinus = new System.Windows.Forms.Button();
+            this.lblSetpoint = new System.Windows.Forms.Label();
+            this.btnAuto = new System.Windows.Forms.Button();
+            this.btnManual = new System.Windows.Forms.Button();
+            this.btnStepSmall = new System.Windows.Forms.Button();
+            this.btnStepMedium = new System.Windows.Forms.Button();
+            this.btnStepLarge = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -95,94 +106,43 @@ namespace lab1
             this.btnX10.TabIndex = 3;
             this.btnX10.Text = "X10";
             this.btnX10.Click += new System.EventHandler(this.btnX10_Click);
-
-
-            // Xin1 manual controls removed (not used in closed-loop)
-            this.lblXin1.Location = new Point(200, 60);
-            this.lblXin1.Size = new Size(100, 23);
-            this.lblXin1.Text = "Xin1: 3";
-
-            // Xin2
-            this.btnXin2Plus.Location = new Point(20, 90);
+            // 
+            // btnXin2Plus
+            // 
+            this.btnXin2Plus.Location = new System.Drawing.Point(20, 90);
+            this.btnXin2Plus.Name = "btnXin2Plus";
+            this.btnXin2Plus.Size = new System.Drawing.Size(75, 23);
+            this.btnXin2Plus.TabIndex = 5;
             this.btnXin2Plus.Text = "Xin2 +";
-            this.btnXin2Plus.Click += new EventHandler(this.btnXin2Plus_Click);
-
-            this.btnXin2Minus.Location = new Point(100, 90);
+            this.btnXin2Plus.Click += new System.EventHandler(this.btnXin2Plus_Click);
+            // 
+            // btnXin2Minus
+            // 
+            this.btnXin2Minus.Location = new System.Drawing.Point(100, 90);
+            this.btnXin2Minus.Name = "btnXin2Minus";
+            this.btnXin2Minus.Size = new System.Drawing.Size(75, 23);
+            this.btnXin2Minus.TabIndex = 6;
             this.btnXin2Minus.Text = "Xin2 -";
-            this.btnXin2Minus.Click += new EventHandler(this.btnXin2Minus_Click);
-
-            this.lblXin2.Location = new Point(200, 90);
-            this.lblXin2.Size = new Size(100, 23);
-            this.lblXin2.Text = "Xin2: 0";
-
-            // Xin3
-            this.btnXin3Plus.Location = new Point(20, 120);
+            this.btnXin2Minus.Click += new System.EventHandler(this.btnXin2Minus_Click);
+            // 
+            // btnXin3Plus
+            // 
+            this.btnXin3Plus.Location = new System.Drawing.Point(20, 120);
+            this.btnXin3Plus.Name = "btnXin3Plus";
+            this.btnXin3Plus.Size = new System.Drawing.Size(75, 23);
+            this.btnXin3Plus.TabIndex = 8;
             this.btnXin3Plus.Text = "Xin3 +";
-            this.btnXin3Plus.Click += new EventHandler(this.btnXin3Plus_Click);
-
-            this.btnXin3Minus.Location = new Point(100, 120);
+            this.btnXin3Plus.Click += new System.EventHandler(this.btnXin3Plus_Click);
+            // 
+            // btnXin3Minus
+            // 
+            this.btnXin3Minus.Location = new System.Drawing.Point(100, 120);
+            this.btnXin3Minus.Name = "btnXin3Minus";
+            this.btnXin3Minus.Size = new System.Drawing.Size(75, 23);
+            this.btnXin3Minus.TabIndex = 9;
             this.btnXin3Minus.Text = "Xin3 -";
-            this.btnXin3Minus.Click += new EventHandler(this.btnXin3Minus_Click);
-
-            this.lblXin3.Location = new Point(200, 120);
-            this.lblXin3.Size = new Size(100, 23);
-            this.lblXin3.Text = "Xin3: 0";
-
-            // Xout handled by controller (manual buttons removed)
-
-            this.lblXout.Location = new Point(200, 150);
-            this.lblXout.Size = new Size(100, 23);
-            this.lblXout.Text = "Xout: 15";
-
-            // Setpoint controls
-            this.btnSPPlus = new System.Windows.Forms.Button();
-            this.btnSPMinus = new System.Windows.Forms.Button();
-            this.lblSetpoint = new System.Windows.Forms.Label();
-            this.btnAuto = new System.Windows.Forms.Button();
-            this.btnManual = new System.Windows.Forms.Button();
-            this.btnStepSmall = new System.Windows.Forms.Button();
-            this.btnStepMedium = new System.Windows.Forms.Button();
-            this.btnStepLarge = new System.Windows.Forms.Button();
-
-            this.btnSPPlus.Location = new Point(20, 180);
-            this.btnSPPlus.Text = "SP +";
-            this.btnSPPlus.Click += new EventHandler(this.btnSPPlus_Click);
-
-            this.btnSPMinus.Location = new Point(100, 180);
-            this.btnSPMinus.Text = "SP -";
-            this.btnSPMinus.Click += new EventHandler(this.btnSPMinus_Click);
-
-            this.lblSetpoint.Location = new Point(200, 180);
-            this.lblSetpoint.Size = new Size(100, 23);
-            this.lblSetpoint.Text = "SP: 15";
-
-            // Step selection buttons for manual adjustments
-            this.btnStepSmall.Location = new Point(320, 120);
-            this.btnStepSmall.Size = new Size(60, 23);
-            this.btnStepSmall.Text = "0.01";
-            this.btnStepSmall.Click += new EventHandler(this.btnStepSmall_Click);
-
-            this.btnStepMedium.Location = new Point(390, 120);
-            this.btnStepMedium.Size = new Size(60, 23);
-            this.btnStepMedium.Text = "0.20";
-            this.btnStepMedium.Click += new EventHandler(this.btnStepMedium_Click);
-
-            this.btnStepLarge.Location = new Point(460, 120);
-            this.btnStepLarge.Size = new Size(60, 23);
-            this.btnStepLarge.Text = "1";
-            this.btnStepLarge.Click += new EventHandler(this.btnStepLarge_Click);
-
-            // Mode buttons
-            this.btnAuto.Location = new Point(320, 60);
-            this.btnAuto.Size = new Size(75, 23);
-            this.btnAuto.Text = "Auto";
-            this.btnAuto.Click += new EventHandler(this.btnAuto_Click);
-
-            this.btnManual.Location = new Point(320, 90);
-            this.btnManual.Size = new Size(75, 23);
-            this.btnManual.Text = "Manual";
-            this.btnManual.Click += new EventHandler(this.btnManual_Click);
-            //
+            this.btnXin3Minus.Click += new System.EventHandler(this.btnXin3Minus_Click);
+            // 
             // timer1
             // 
             this.timer1.Interval = 500;
@@ -200,38 +160,31 @@ namespace lab1
             // 
             chartArea1.Name = "ChartArea1";
             this.chart1.ChartAreas.Add(chartArea1);
-            this.chart1.Location = new System.Drawing.Point(20, 250);
-            this.chart1.Name = "chart1";
-            // Legend
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
-
-            // Series Z1
+            this.chart1.Location = new System.Drawing.Point(20, 250);
+            this.chart1.Name = "chart1";
             series1.ChartArea = "ChartArea1";
             series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series1.Legend = "Legend1";
             series1.Name = "Z1";
+            series2.BorderDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Dash;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series2.Legend = "Legend1";
+            series2.Name = "SP";
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series3.Legend = "Legend1";
+            series3.Name = "Xin2";
+            series4.ChartArea = "ChartArea1";
+            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series4.Legend = "Legend1";
+            series4.Name = "Xin3";
             this.chart1.Series.Add(series1);
-
-            // Series for Setpoint and inputs Xin2, Xin3
-            System.Windows.Forms.DataVisualization.Charting.Series seriesSP = new System.Windows.Forms.DataVisualization.Charting.Series();
-            seriesSP.ChartArea = "ChartArea1";
-            seriesSP.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            seriesSP.Name = "SP";
-            seriesSP.BorderDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Dash;
-            this.chart1.Series.Add(seriesSP);
-
-            System.Windows.Forms.DataVisualization.Charting.Series seriesXin2 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            seriesXin2.ChartArea = "ChartArea1";
-            seriesXin2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            seriesXin2.Name = "Xin2";
-            this.chart1.Series.Add(seriesXin2);
-
-            System.Windows.Forms.DataVisualization.Charting.Series seriesXin3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            seriesXin3.ChartArea = "ChartArea1";
-            seriesXin3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            seriesXin3.Name = "Xin3";
-            this.chart1.Series.Add(seriesXin3);
+            this.chart1.Series.Add(series2);
+            this.chart1.Series.Add(series3);
+            this.chart1.Series.Add(series4);
             this.chart1.Size = new System.Drawing.Size(500, 200);
             this.chart1.TabIndex = 15;
             // 
@@ -244,6 +197,109 @@ namespace lab1
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 16;
             this.pictureBox1.TabStop = false;
+            // 
+            // lblXin1
+            // 
+            this.lblXin1.Location = new System.Drawing.Point(200, 60);
+            this.lblXin1.Name = "lblXin1";
+            this.lblXin1.Size = new System.Drawing.Size(100, 23);
+            this.lblXin1.TabIndex = 4;
+            this.lblXin1.Text = "Xin1: 3";
+            // 
+            // lblXin2
+            // 
+            this.lblXin2.Location = new System.Drawing.Point(200, 90);
+            this.lblXin2.Name = "lblXin2";
+            this.lblXin2.Size = new System.Drawing.Size(100, 23);
+            this.lblXin2.TabIndex = 7;
+            this.lblXin2.Text = "Xin2: 0";
+            // 
+            // lblXin3
+            // 
+            this.lblXin3.Location = new System.Drawing.Point(200, 120);
+            this.lblXin3.Name = "lblXin3";
+            this.lblXin3.Size = new System.Drawing.Size(100, 23);
+            this.lblXin3.TabIndex = 10;
+            this.lblXin3.Text = "Xin3: 0";
+            // 
+            // lblXout
+            // 
+            this.lblXout.Location = new System.Drawing.Point(200, 150);
+            this.lblXout.Name = "lblXout";
+            this.lblXout.Size = new System.Drawing.Size(100, 23);
+            this.lblXout.TabIndex = 11;
+            this.lblXout.Text = "Xout: 15";
+            // 
+            // btnSPPlus
+            // 
+            this.btnSPPlus.Location = new System.Drawing.Point(20, 180);
+            this.btnSPPlus.Name = "btnSPPlus";
+            this.btnSPPlus.Size = new System.Drawing.Size(75, 23);
+            this.btnSPPlus.TabIndex = 12;
+            this.btnSPPlus.Text = "SP +";
+            this.btnSPPlus.Click += new System.EventHandler(this.btnSPPlus_Click);
+            // 
+            // btnSPMinus
+            // 
+            this.btnSPMinus.Location = new System.Drawing.Point(100, 180);
+            this.btnSPMinus.Name = "btnSPMinus";
+            this.btnSPMinus.Size = new System.Drawing.Size(75, 23);
+            this.btnSPMinus.TabIndex = 13;
+            this.btnSPMinus.Text = "SP -";
+            this.btnSPMinus.Click += new System.EventHandler(this.btnSPMinus_Click);
+            // 
+            // lblSetpoint
+            // 
+            this.lblSetpoint.Location = new System.Drawing.Point(200, 180);
+            this.lblSetpoint.Name = "lblSetpoint";
+            this.lblSetpoint.Size = new System.Drawing.Size(100, 23);
+            this.lblSetpoint.TabIndex = 14;
+            this.lblSetpoint.Text = "SP: 15";
+            // 
+            // btnAuto
+            // 
+            this.btnAuto.Location = new System.Drawing.Point(320, 60);
+            this.btnAuto.Name = "btnAuto";
+            this.btnAuto.Size = new System.Drawing.Size(75, 23);
+            this.btnAuto.TabIndex = 15;
+            this.btnAuto.Text = "Auto";
+            this.btnAuto.Click += new System.EventHandler(this.btnAuto_Click);
+            // 
+            // btnManual
+            // 
+            this.btnManual.Location = new System.Drawing.Point(320, 90);
+            this.btnManual.Name = "btnManual";
+            this.btnManual.Size = new System.Drawing.Size(75, 23);
+            this.btnManual.TabIndex = 16;
+            this.btnManual.Text = "Manual";
+            this.btnManual.Click += new System.EventHandler(this.btnManual_Click);
+            // 
+            // btnStepSmall
+            // 
+            this.btnStepSmall.Location = new System.Drawing.Point(320, 120);
+            this.btnStepSmall.Name = "btnStepSmall";
+            this.btnStepSmall.Size = new System.Drawing.Size(60, 23);
+            this.btnStepSmall.TabIndex = 17;
+            this.btnStepSmall.Text = "0.01";
+            this.btnStepSmall.Click += new System.EventHandler(this.btnStepSmall_Click);
+            // 
+            // btnStepMedium
+            // 
+            this.btnStepMedium.Location = new System.Drawing.Point(390, 120);
+            this.btnStepMedium.Name = "btnStepMedium";
+            this.btnStepMedium.Size = new System.Drawing.Size(60, 23);
+            this.btnStepMedium.TabIndex = 18;
+            this.btnStepMedium.Text = "0.1";
+            this.btnStepMedium.Click += new System.EventHandler(this.btnStepMedium_Click);
+            // 
+            // btnStepLarge
+            // 
+            this.btnStepLarge.Location = new System.Drawing.Point(460, 120);
+            this.btnStepLarge.Name = "btnStepLarge";
+            this.btnStepLarge.Size = new System.Drawing.Size(60, 23);
+            this.btnStepLarge.TabIndex = 19;
+            this.btnStepLarge.Text = "1";
+            this.btnStepLarge.Click += new System.EventHandler(this.btnStepLarge_Click);
             // 
             // MainForm
             // 

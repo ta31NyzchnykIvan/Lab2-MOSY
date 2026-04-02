@@ -88,7 +88,7 @@ namespace lab1
 
         private void btnStepMedium_Click(object sender, EventArgs e)
         {
-            manualStep = 0.2;
+            manualStep = 0.1;
             UpdateStepButtonsUI();
         }
 

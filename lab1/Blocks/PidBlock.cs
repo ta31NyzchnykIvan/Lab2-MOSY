@@ -50,6 +50,8 @@ namespace lab1.Blocks
 
             double derivative = (measurement - prevMeasurement) / dt;
 
+            integral += error * dt;
+
             double u = kp * error + ki * integral - kd * derivative;
 
             double uSat = u;
@@ -60,8 +62,6 @@ namespace lab1.Blocks
             {
                 integral += (uSat - u) / ki;
             }
-
-            integral += error * dt;
 
             prevMeasurement = measurement;
             prevOutput = uSat;
